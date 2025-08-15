@@ -1,0 +1,35 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity full_adder_4bit is
+port (
+	INPUT_A, INPUT_B	      : in std_logic_vector(3 downto 0);
+	CARRY_IN                : in std_logic;
+	CARRY_OUT					: in std_logic;
+	SUM							: in std_logic_vector(3 downto 0);
+);
+
+end full_adder_4bit;
+
+architecture daisy_chain of full_adder_4bit is
+
+component full_adder_1bit port (
+	INPUT_A, INPUT_B	      : in std_logic;
+	CARRY_IN                : in std_logic;
+	FULL_ADDER_CARRY_OUTPUT : out std_logic;
+	FULL_ADDER_SUM_OUTPUT   : out std_logic
+	);
+	end component;
+	
+	signal CARRY_IN1 : std_logic;
+	signal CARRY_IN2 : std_logic;
+	signal CARRY_IN3 : std_logic;
+
+begin
+
+INST1: full_adder_1bit port map(INPUT_A(0), INPUT_B(0), CARRY_IN, CARRY_IN1, SUM(0));
+INST2: full_adder_1bit port map(INPUT_A(1), INPUT_B(1), CARRY_IN1, CARRY_IN2, SUM(1));
+INST3: full_adder_1bit port map(INPUT_A(2), INPUT_B(2), CARRY_IN2, CARRY_IN3, SUM(2));
+INST4: full_adder_1bit port map(INPUT_A(3), INPUT_B(3), CARRY_IN3, CARRY_OUT, SUM(3));
+
+end daisy_chain;
